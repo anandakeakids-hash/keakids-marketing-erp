@@ -33,13 +33,11 @@
     <!-- Sidebar -->
     <aside id="sidebar" class="no-print w-full lg:w-72 bg-white dark:bg-slate-900 border-b lg:border-b-0 lg:border-r border-slate-200 dark:border-slate-800 flex-shrink-0">
       <div class="p-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
-        <div>
-          <div class="flex items-center gap-2">
-            <span class="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-primary text-white font-bold text-lg">K</span>
-            <div>
-              <h1 class="font-bold text-base leading-tight">KeaKids ERP</h1>
-              <p class="text-xs text-slate-500 dark:text-slate-400">Marketing & Campaign MIS</p>
-            </div>
+        <div class="flex items-center gap-2">
+          <span class="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-primary text-white font-bold text-lg">K</span>
+          <div>
+            <h1 class="font-bold text-base leading-tight">KeaKids ERP</h1>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Marketing & Campaign MIS</p>
           </div>
         </div>
         <button onclick="toggleDarkMode()" class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-xs hover:bg-slate-100 dark:hover:bg-slate-800" title="Toggle Dark/Light Mode">
@@ -86,7 +84,7 @@
       <header class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
         <div>
           <h2 id="pageTitle" class="text-xl font-bold">Home & Analytics Dashboard</h2>
-          <p class="text-xs text-slate-500 dark:text-slate-400">Fresh Workspace Ready • All entries persist automatically in browser storage</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Full Add, Edit & Delete Enabled • All entries persist automatically in browser storage</p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
           <input id="globalSearch" oninput="renderCurrentTab()" type="search" placeholder="Search campaigns, schools, tasks..." class="rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary" />
@@ -147,11 +145,14 @@
         </div>
       </section>
 
-      <!-- TAB 2: CAMPAIGNS (MODULE 1, 2 & 8) -->
+      <!-- TAB 2: CAMPAIGNS -->
       <section id="tab-campaigns" class="tab-panel hidden space-y-6">
         <div class="bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200 dark:border-slate-800">
-          <h3 class="font-bold text-base mb-4">+ Create Advertisement / Exam Campaign</h3>
-          <form id="campaignForm" onsubmit="addCampaign(event)" class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-3 text-sm">
+          <div class="flex items-center justify-between mb-4">
+            <h3 id="campaignFormTitle" class="font-bold text-base">+ Create Advertisement / Exam Campaign</h3>
+            <button id="cancelCampaignEdit" type="button" onclick="cancelEdit('campaigns')" class="hidden text-xs px-3 py-1 rounded-lg border border-slate-300 dark:border-slate-700 hover:bg-slate-100">Cancel Edit</button>
+          </div>
+          <form id="campaignForm" onsubmit="saveCampaign(event)" class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-3 text-sm">
             <input name="name" required placeholder="Campaign Name *" class="rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2" />
             <input name="code" placeholder="Campaign Code (e.g. CMP-01)" class="rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2" />
             <select name="category" class="rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2">
@@ -181,7 +182,7 @@
               <option>Planning</option><option>Approved</option><option>Running</option><option>Paused</option><option>Completed</option>
             </select>
             <input name="progress" type="number" min="0" max="100" placeholder="Execution Progress (0-100%)" class="rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2" />
-            <button type="submit" class="rounded-lg bg-primary text-white font-semibold px-4 py-2 hover:bg-blue-700">+ Save Campaign</button>
+            <button id="campaignSubmitBtn" type="submit" class="rounded-lg bg-primary text-white font-semibold px-4 py-2 hover:bg-blue-700">+ Save Campaign</button>
           </form>
         </div>
 
@@ -197,7 +198,7 @@
                 <th class="py-2.5 px-2">ROI</th>
                 <th class="py-2.5 px-2">Progress</th>
                 <th class="py-2.5 px-2">Status</th>
-                <th class="py-2.5 px-2">Action</th>
+                <th class="py-2.5 px-2">Actions</th>
               </tr>
             </thead>
             <tbody id="campaignTableBody" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
@@ -205,7 +206,7 @@
         </div>
       </section>
 
-      <!-- TAB 3: QUOTATIONS & SUPPLIERS (MODULE 3) -->
+      <!-- TAB 3: QUOTATIONS & SUPPLIERS -->
       <section id="tab-quotations" class="tab-panel hidden space-y-6">
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
           <div class="bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200 dark:border-slate-800">
@@ -221,8 +222,11 @@
           </div>
 
           <div class="bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200 dark:border-slate-800">
-            <h3 class="font-bold text-base mb-3">+ Add Quotation</h3>
-            <form id="quotationForm" onsubmit="addQuotation(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+            <div class="flex items-center justify-between mb-3">
+              <h3 id="quotationFormTitle" class="font-bold text-base">+ Add Quotation</h3>
+              <button id="cancelQuotationEdit" type="button" onclick="cancelEdit('quotations')" class="hidden text-xs px-3 py-1 rounded-lg border border-slate-300 dark:border-slate-700">Cancel Edit</button>
+            </div>
+            <form id="quotationForm" onsubmit="saveQuotation(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
               <input name="qid" placeholder="Quotation ID (e.g. QT-101)" class="rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2" />
               <input name="vendor" required placeholder="Vendor / Supplier *" class="rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2" />
               <input name="item" required placeholder="Item (Leaflet/Banner/Print) *" class="rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2" />
@@ -231,7 +235,7 @@
               <select name="approval" class="rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2">
                 <option>Pending</option><option>Approved</option><option>Rejected</option>
               </select>
-              <button type="submit" class="sm:col-span-2 rounded-lg bg-secondary text-white font-semibold py-2 hover:opacity-95">+ Add Quotation</button>
+              <button id="quotationSubmitBtn" type="submit" class="sm:col-span-2 rounded-lg bg-secondary text-white font-semibold py-2 hover:opacity-95">+ Add Quotation</button>
             </form>
           </div>
         </div>
@@ -250,7 +254,7 @@
                 <th class="py-2 px-2">Qty × Unit</th>
                 <th class="py-2 px-2">Total Cost</th>
                 <th class="py-2 px-2">Approval</th>
-                <th class="py-2 px-2">Action</th>
+                <th class="py-2 px-2">Actions</th>
               </tr>
             </thead>
             <tbody id="quotationTableBody" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
@@ -258,11 +262,14 @@
         </div>
       </section>
 
-      <!-- TAB 4: EXPENSE ENGINE (MODULE 4) -->
+      <!-- TAB 4: EXPENSE ENGINE -->
       <section id="tab-expenses" class="tab-panel hidden space-y-6">
         <div class="bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200 dark:border-slate-800">
-          <h3 class="font-bold text-base mb-3">+ Log Expense</h3>
-          <form id="expenseForm" onsubmit="addExpense(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-sm">
+          <div class="flex items-center justify-between mb-3">
+            <h3 id="expenseFormTitle" class="font-bold text-base">+ Log Expense</h3>
+            <button id="cancelExpenseEdit" type="button" onclick="cancelEdit('expenses')" class="hidden text-xs px-3 py-1 rounded-lg border border-slate-300 dark:border-slate-700">Cancel Edit</button>
+          </div>
+          <form id="expenseForm" onsubmit="saveExpense(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-sm">
             <input name="date" type="date" required class="rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2" />
             <input name="campaign" placeholder="Campaign Name" class="rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2" />
             <select name="category" class="rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2">
@@ -275,7 +282,7 @@
             <input name="amount" type="number" min="0" step="any" required placeholder="Amount (BDT) *" class="rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2" />
             <input name="approvedBy" placeholder="Approved By" class="rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2" />
             <input name="remarks" placeholder="Remarks" class="sm:col-span-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2" />
-            <button type="submit" class="rounded-lg bg-primary text-white font-semibold py-2 hover:bg-blue-700">+ Record Expense</button>
+            <button id="expenseSubmitBtn" type="submit" class="rounded-lg bg-primary text-white font-semibold py-2 hover:bg-blue-700">+ Record Expense</button>
           </form>
         </div>
 
@@ -292,7 +299,7 @@
                 <th class="py-2 px-2">Amount</th>
                 <th class="py-2 px-2">Approved By</th>
                 <th class="py-2 px-2">Remarks</th>
-                <th class="py-2 px-2">Action</th>
+                <th class="py-2 px-2">Actions</th>
               </tr>
             </thead>
             <tbody id="expenseTableBody" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
@@ -300,11 +307,14 @@
         </div>
       </section>
 
-      <!-- TAB 5: SCHOOL VISITS & FUNNEL (MODULE 5 + GEO/CONVERSION) -->
+      <!-- TAB 5: SCHOOL VISITS & FUNNEL -->
       <section id="tab-schools" class="tab-panel hidden space-y-6">
         <div class="bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200 dark:border-slate-800">
-          <h3 class="font-bold text-base mb-3">+ Log School Visit & Lead</h3>
-          <form id="schoolForm" onsubmit="addSchoolVisit(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-sm">
+          <div class="flex items-center justify-between mb-3">
+            <h3 id="schoolFormTitle" class="font-bold text-base">+ Log School Visit & Lead</h3>
+            <button id="cancelSchoolEdit" type="button" onclick="cancelEdit('schools')" class="hidden text-xs px-3 py-1 rounded-lg border border-slate-300 dark:border-slate-700">Cancel Edit</button>
+          </div>
+          <form id="schoolForm" onsubmit="saveSchoolVisit(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-sm">
             <input name="schoolName" required placeholder="School Name *" class="rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2" />
             <input name="eiin" placeholder="EIIN Number" class="rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2" />
             <input name="district" placeholder="District" class="rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2" />
@@ -323,7 +333,7 @@
             <input name="registrations" type="number" min="0" placeholder="Registrations Count" class="rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2" />
             <input name="followUp" type="date" class="rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2" />
             <input name="result" placeholder="Visit Result / Notes" class="sm:col-span-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2" />
-            <button type="submit" class="rounded-lg bg-primary text-white font-semibold py-2 hover:bg-blue-700">+ Save School Visit</button>
+            <button id="schoolSubmitBtn" type="submit" class="rounded-lg bg-primary text-white font-semibold py-2 hover:bg-blue-700">+ Save School Visit</button>
           </form>
         </div>
 
@@ -343,7 +353,7 @@
                 <th class="py-2 px-2">Funnel & Lead</th>
                 <th class="py-2 px-2">Regs</th>
                 <th class="py-2 px-2">Follow-up</th>
-                <th class="py-2 px-2">Action</th>
+                <th class="py-2 px-2">Actions</th>
               </tr>
             </thead>
             <tbody id="schoolTableBody" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
@@ -351,11 +361,14 @@
         </div>
       </section>
 
-      <!-- TAB 6: 7-DAY WORKFLOW & PRODUCTIVITY (MODULE 6 & 7) -->
+      <!-- TAB 6: 7-DAY WORKFLOW & PRODUCTIVITY -->
       <section id="tab-workflow" class="tab-panel hidden space-y-6">
         <div class="bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200 dark:border-slate-800">
-          <h3 class="font-bold text-base mb-3">+ Add 7-Day Workflow Card</h3>
-          <form id="taskForm" onsubmit="addTask(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-sm">
+          <div class="flex items-center justify-between mb-3">
+            <h3 id="taskFormTitle" class="font-bold text-base">+ Add 7-Day Workflow Card</h3>
+            <button id="cancelTaskEdit" type="button" onclick="cancelEdit('tasks')" class="hidden text-xs px-3 py-1 rounded-lg border border-slate-300 dark:border-slate-700">Cancel Edit</button>
+          </div>
+          <form id="taskForm" onsubmit="saveTask(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-sm">
             <input name="employee" required placeholder="Employee Name *" class="rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2" />
             <input name="taskName" required placeholder="Task Name *" class="rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2" />
             <input name="date" type="date" required class="rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2" />
@@ -367,7 +380,7 @@
               <option>Low</option><option>Medium</option><option>High</option><option>Critical</option>
             </select>
             <input name="deliverable" placeholder="Deliverable / Work Done" class="rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2" />
-            <button type="submit" class="rounded-lg bg-primary text-white font-semibold py-2 hover:bg-blue-700">+ Add Workflow Card</button>
+            <button id="taskSubmitBtn" type="submit" class="rounded-lg bg-primary text-white font-semibold py-2 hover:bg-blue-700">+ Add Workflow Card</button>
           </form>
         </div>
 
@@ -384,7 +397,7 @@
                 <th class="py-2 px-2">Hours</th>
                 <th class="py-2 px-2">Priority</th>
                 <th class="py-2 px-2">Status</th>
-                <th class="py-2 px-2">Action</th>
+                <th class="py-2 px-2">Actions</th>
               </tr>
             </thead>
             <tbody id="taskTableBody" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
@@ -392,12 +405,15 @@
         </div>
       </section>
 
-      <!-- TAB 7: AI COST & ASSET LIBRARY (MODULE 9 + ASSETS) -->
+      <!-- TAB 7: AI COST & ASSET LIBRARY -->
       <section id="tab-ai_assets" class="tab-panel hidden space-y-6">
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
           <div class="bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200 dark:border-slate-800">
-            <h3 class="font-bold text-base mb-3">+ Track AI Tool Cost</h3>
-            <form id="aiToolForm" onsubmit="addAITool(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+            <div class="flex items-center justify-between mb-3">
+              <h3 id="aiToolFormTitle" class="font-bold text-base">+ Track AI Tool Cost</h3>
+              <button id="cancelAiToolEdit" type="button" onclick="cancelEdit('aiTools')" class="hidden text-xs px-3 py-1 rounded-lg border border-slate-300 dark:border-slate-700">Cancel Edit</button>
+            </div>
+            <form id="aiToolForm" onsubmit="saveAITool(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
               <input name="date" type="date" required class="rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2" />
               <select name="tool" class="rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2">
                 <option>ChatGPT</option><option>Copilot</option><option>Claude</option>
@@ -406,19 +422,22 @@
               <input name="cost" type="number" min="0" step="any" required placeholder="Cost (BDT) *" class="rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2" />
               <input name="hours" type="number" min="0" step="0.5" placeholder="Usage Hours" class="rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2" />
               <input name="output" placeholder="Output Delivered" class="sm:col-span-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2" />
-              <button type="submit" class="sm:col-span-2 rounded-lg bg-primary text-white font-semibold py-2 hover:bg-blue-700">+ Log AI Cost</button>
+              <button id="aiToolSubmitBtn" type="submit" class="sm:col-span-2 rounded-lg bg-primary text-white font-semibold py-2 hover:bg-blue-700">+ Log AI Cost</button>
             </form>
           </div>
 
           <div class="bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200 dark:border-slate-800">
-            <h3 class="font-bold text-base mb-3">+ Add Marketing Asset Link / Record</h3>
-            <form id="assetForm" onsubmit="addAsset(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+            <div class="flex items-center justify-between mb-3">
+              <h3 id="assetFormTitle" class="font-bold text-base">+ Add Marketing Asset Link / Record</h3>
+              <button id="cancelAssetEdit" type="button" onclick="cancelEdit('assets')" class="hidden text-xs px-3 py-1 rounded-lg border border-slate-300 dark:border-slate-700">Cancel Edit</button>
+            </div>
+            <form id="assetForm" onsubmit="saveAsset(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
               <input name="title" required placeholder="Asset Title *" class="rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2" />
               <select name="type" class="rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2">
                 <option>Banner</option><option>Poster</option><option>Leaflet</option><option>Video</option><option>Presentation</option>
               </select>
               <input name="url" placeholder="Drive / Cloud File URL" class="sm:col-span-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2" />
-              <button type="submit" class="sm:col-span-2 rounded-lg bg-secondary text-white font-semibold py-2 hover:opacity-95">+ Save Asset</button>
+              <button id="assetSubmitBtn" type="submit" class="sm:col-span-2 rounded-lg bg-secondary text-white font-semibold py-2 hover:opacity-95">+ Save Asset</button>
             </form>
           </div>
         </div>
@@ -427,7 +446,7 @@
           <div class="bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200 dark:border-slate-800 overflow-x-auto">
             <h3 class="font-bold text-base mb-3">AI Cost Ledger</h3>
             <table class="w-full text-left text-xs md:text-sm border-collapse">
-              <thead><tr class="border-b border-slate-200 dark:border-slate-800 text-slate-500"><th class="py-2 px-2">Date</th><th class="py-2 px-2">Tool</th><th class="py-2 px-2">Cost</th><th class="py-2 px-2">Hours</th><th class="py-2 px-2">Output</th></tr></thead>
+              <thead><tr class="border-b border-slate-200 dark:border-slate-800 text-slate-500"><th class="py-2 px-2">Date</th><th class="py-2 px-2">Tool</th><th class="py-2 px-2">Cost</th><th class="py-2 px-2">Hours</th><th class="py-2 px-2">Output</th><th class="py-2 px-2">Actions</th></tr></thead>
               <tbody id="aiTableBody" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
             </table>
           </div>
@@ -435,7 +454,7 @@
           <div class="bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200 dark:border-slate-800 overflow-x-auto">
             <h3 class="font-bold text-base mb-3">Marketing Asset Library</h3>
             <table class="w-full text-left text-xs md:text-sm border-collapse">
-              <thead><tr class="border-b border-slate-200 dark:border-slate-800 text-slate-500"><th class="py-2 px-2">Title</th><th class="py-2 px-2">Type</th><th class="py-2 px-2">Link</th></tr></thead>
+              <thead><tr class="border-b border-slate-200 dark:border-slate-800 text-slate-500"><th class="py-2 px-2">Title</th><th class="py-2 px-2">Type</th><th class="py-2 px-2">Link</th><th class="py-2 px-2">Actions</th></tr></thead>
               <tbody id="assetTableBody" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
             </table>
           </div>
@@ -469,6 +488,7 @@
     });
 
     let state = loadState();
+    let editingId = { campaigns: null, quotations: null, expenses: null, schools: null, tasks: null, aiTools: null, assets: null };
     let charts = {};
 
     function loadState() {
@@ -561,6 +581,142 @@
       renderAlerts();
     }
 
+    function actionButtons(key, id) {
+      const perm = ROLE_PERMISSIONS[state.role];
+      let html = '';
+      if (perm.canEdit) {
+        html += `<button onclick="startEdit('${key}', ${id})" class="text-primary font-medium text-xs hover:underline mr-2">Edit</button>`;
+      }
+      if (perm.canDelete) {
+        html += `<button onclick="deleteItem('${key}', ${id})" class="text-danger font-medium text-xs hover:underline">Delete</button>`;
+      }
+      return html || '—';
+    }
+
+    function cancelEdit(key) {
+      editingId[key] = null;
+      const map = {
+        campaigns: ['campaignForm', 'campaignFormTitle', '+ Create Advertisement / Exam Campaign', 'campaignSubmitBtn', '+ Save Campaign', 'cancelCampaignEdit'],
+        quotations: ['quotationForm', 'quotationFormTitle', '+ Add Quotation', 'quotationSubmitBtn', '+ Add Quotation', 'cancelQuotationEdit'],
+        expenses: ['expenseForm', 'expenseFormTitle', '+ Log Expense', 'expenseSubmitBtn', '+ Record Expense', 'cancelExpenseEdit'],
+        schools: ['schoolForm', 'schoolFormTitle', '+ Log School Visit & Lead', 'schoolSubmitBtn', '+ Save School Visit', 'cancelSchoolEdit'],
+        tasks: ['taskForm', 'taskFormTitle', '+ Add 7-Day Workflow Card', 'taskSubmitBtn', '+ Add Workflow Card', 'cancelTaskEdit'],
+        aiTools: ['aiToolForm', 'aiToolFormTitle', '+ Track AI Tool Cost', 'aiToolSubmitBtn', '+ Log AI Cost', 'cancelAiToolEdit'],
+        assets: ['assetForm', 'assetFormTitle', '+ Add Marketing Asset Link / Record', 'assetSubmitBtn', '+ Save Asset', 'cancelAssetEdit']
+      };
+      const [formId, titleId, titleText, btnId, btnText, cancelId] = map[key];
+      document.getElementById(formId).reset();
+      document.getElementById(titleId).textContent = titleText;
+      document.getElementById(btnId).textContent = btnText;
+      document.getElementById(cancelId).classList.add('hidden');
+    }
+
+    function startEdit(key, id) {
+      const item = state[key].find(x => x.id === id);
+      if (!item) return;
+      editingId[key] = id;
+
+      if (key === 'campaigns') {
+        const f = document.getElementById('campaignForm');
+        f.name.value = item.name || '';
+        f.code.value = item.code || '';
+        f.category.value = item.category || 'Leaflet';
+        f.examType.value = item.examType || 'General Campaign';
+        f.district.value = item.district || '';
+        f.upazila.value = item.upazila || '';
+        f.targetAudience.value = item.targetAudience || '';
+        f.objective.value = item.objective || '';
+        f.startDate.value = item.startDate || '';
+        f.endDate.value = item.endDate || '';
+        f.budget.value = item.budget ?? 0;
+        f.revenue.value = item.revenue ?? 0;
+        f.registrations.value = item.registrations ?? 0;
+        f.status.value = item.status || 'Planning';
+        f.progress.value = item.progress ?? 0;
+        document.getElementById('campaignFormTitle').textContent = '✏️ Edit Campaign: ' + item.name;
+        document.getElementById('campaignSubmitBtn').textContent = 'Update Campaign';
+        document.getElementById('cancelCampaignEdit').classList.remove('hidden');
+        f.scrollIntoView({ behavior: 'smooth' });
+      } else if (key === 'quotations') {
+        const f = document.getElementById('quotationForm');
+        f.qid.value = item.qid || '';
+        f.vendor.value = item.vendor || '';
+        f.item.value = item.item || '';
+        f.qty.value = item.qty ?? 1;
+        f.unitCost.value = item.unit ?? 0;
+        f.approval.value = item.approval || 'Pending';
+        document.getElementById('quotationFormTitle').textContent = '✏️ Edit Quotation: ' + item.qid;
+        document.getElementById('quotationSubmitBtn').textContent = 'Update Quotation';
+        document.getElementById('cancelQuotationEdit').classList.remove('hidden');
+        f.scrollIntoView({ behavior: 'smooth' });
+      } else if (key === 'expenses') {
+        const f = document.getElementById('expenseForm');
+        f.date.value = item.date || '';
+        f.campaign.value = item.campaign || '';
+        f.category.value = item.category || 'Leaflet Cost';
+        f.amount.value = item.amount ?? 0;
+        f.approvedBy.value = item.approvedBy || '';
+        f.remarks.value = item.remarks || '';
+        document.getElementById('expenseFormTitle').textContent = '✏️ Edit Expense';
+        document.getElementById('expenseSubmitBtn').textContent = 'Update Expense';
+        document.getElementById('cancelExpenseEdit').classList.remove('hidden');
+        f.scrollIntoView({ behavior: 'smooth' });
+      } else if (key === 'schools') {
+        const f = document.getElementById('schoolForm');
+        f.schoolName.value = item.schoolName || '';
+        f.eiin.value = item.eiin || '';
+        f.district.value = item.district || '';
+        f.upazila.value = item.upazila || '';
+        f.principal.value = item.principal || '';
+        f.mobile.value = item.mobile || '';
+        f.executive.value = item.executive || '';
+        f.visitDate.value = item.visitDate || '';
+        f.purpose.value = item.purpose || '';
+        f.funnelStage.value = item.funnelStage || 'School Contact';
+        f.leadStatus.value = item.leadStatus || 'Cold';
+        f.registrations.value = item.registrations ?? 0;
+        f.followUp.value = item.followUp || '';
+        f.result.value = item.result || '';
+        document.getElementById('schoolFormTitle').textContent = '✏️ Edit School: ' + item.schoolName;
+        document.getElementById('schoolSubmitBtn').textContent = 'Update School Visit';
+        document.getElementById('cancelSchoolEdit').classList.remove('hidden');
+        f.scrollIntoView({ behavior: 'smooth' });
+      } else if (key === 'tasks') {
+        const f = document.getElementById('taskForm');
+        f.employee.value = item.employee || '';
+        f.taskName.value = item.taskName || '';
+        f.date.value = item.date || '';
+        f.hours.value = item.hours ?? 0;
+        f.status.value = item.status || 'Not Started';
+        f.priority.value = item.priority || 'Low';
+        f.deliverable.value = item.deliverable || '';
+        document.getElementById('taskFormTitle').textContent = '✏️ Edit Workflow Task';
+        document.getElementById('taskSubmitBtn').textContent = 'Update Task';
+        document.getElementById('cancelTaskEdit').classList.remove('hidden');
+        f.scrollIntoView({ behavior: 'smooth' });
+      } else if (key === 'aiTools') {
+        const f = document.getElementById('aiToolForm');
+        f.date.value = item.date || '';
+        f.tool.value = item.tool || 'ChatGPT';
+        f.cost.value = item.cost ?? 0;
+        f.hours.value = item.hours ?? 0;
+        f.output.value = item.output || '';
+        document.getElementById('aiToolFormTitle').textContent = '✏️ Edit AI Cost';
+        document.getElementById('aiToolSubmitBtn').textContent = 'Update AI Cost';
+        document.getElementById('cancelAiToolEdit').classList.remove('hidden');
+        f.scrollIntoView({ behavior: 'smooth' });
+      } else if (key === 'assets') {
+        const f = document.getElementById('assetForm');
+        f.title.value = item.title || '';
+        f.type.value = item.type || 'Banner';
+        f.url.value = item.url || '';
+        document.getElementById('assetFormTitle').textContent = '✏️ Edit Asset';
+        document.getElementById('assetSubmitBtn').textContent = 'Update Asset';
+        document.getElementById('cancelAssetEdit').classList.remove('hidden');
+        f.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
     function renderAlerts() {
       const box = document.getElementById('alertsBox');
       const alerts = [];
@@ -578,7 +734,6 @@
       if (dueVisits > 0) {
         alerts.push(`School Follow-Up: ${dueVisits} school visit follow-up(s) due on or before ${todayStr}.`);
       }
-
       box.innerHTML = alerts.map(a =>
         `<div class="px-4 py-2.5 rounded-xl bg-warning/15 border border-warning/40 text-xs sm:text-sm font-medium text-amber-900 dark:text-amber-200">⚠️ ${a}</div>`
       ).join('');
@@ -611,7 +766,6 @@
     function runAIAnalysis() {
       const budget = state.campaigns.reduce((s, c) => s + Number(c.budget || 0), 0);
       const rev = state.campaigns.reduce((s, c) => s + Number(c.revenue || 0), 0);
-      const exp = state.expenses.reduce((s, e) => s + Number(e.amount || 0), 0);
       const projRev = budget > 0 ? Math.round(budget * 2.2) : 0;
 
       document.getElementById('aiForecastText').textContent = budget > 0
@@ -645,12 +799,7 @@
         type: 'bar',
         data: {
           labels: ['Campaign Budget', 'Total Expense', 'Revenue'],
-          datasets: [{
-            label: 'BDT',
-            data: [budget, exp, rev],
-            backgroundColor: ['#2563EB', '#EF4444', '#10B981'],
-            borderRadius: 6
-          }]
+          datasets: [{ label: 'BDT', data: [budget, exp, rev], backgroundColor: ['#2563EB', '#EF4444', '#10B981'], borderRadius: 6 }]
         },
         options: { responsive: true, plugins: { legend: { display: false } }, scales: { x: { ticks: { color: textColor } }, y: { grid: { color: gridColor }, ticks: { color: textColor } } } }
       });
@@ -662,10 +811,7 @@
         type: 'doughnut',
         data: {
           labels: catKeys.length ? catKeys : ['No Expenses Yet'],
-          datasets: [{
-            data: catKeys.length ? Object.values(catMap) : [1],
-            backgroundColor: ['#2563EB', '#10B981', '#F59E0B', '#EF4444', '#8B5CF6', '#06B6D4']
-          }]
+          datasets: [{ data: catKeys.length ? Object.values(catMap) : [1], backgroundColor: ['#2563EB', '#10B981', '#F59E0B', '#EF4444', '#8B5CF6', '#06B6D4'] }]
         },
         options: { responsive: true, plugins: { legend: { labels: { color: textColor } } } }
       });
@@ -676,14 +822,7 @@
         type: 'line',
         data: {
           labels: stages,
-          datasets: [{
-            label: 'Schools',
-            data: stageCounts,
-            borderColor: '#10B981',
-            backgroundColor: 'rgba(16,185,129,0.2)',
-            fill: true,
-            tension: 0.3
-          }]
+          datasets: [{ label: 'Schools', data: stageCounts, borderColor: '#10B981', backgroundColor: 'rgba(16,185,129,0.2)', fill: true, tension: 0.3 }]
         },
         options: { responsive: true, plugins: { legend: { labels: { color: textColor } } }, scales: { x: { ticks: { color: textColor } }, y: { beginAtZero: true, grid: { color: gridColor }, ticks: { color: textColor } } } }
       });
@@ -695,12 +834,7 @@
         type: 'bar',
         data: {
           labels: empKeys.length ? empKeys : ['No Tasks Yet'],
-          datasets: [{
-            label: 'Hours Worked',
-            data: empKeys.length ? Object.values(empMap) : [0],
-            backgroundColor: '#F59E0B',
-            borderRadius: 6
-          }]
+          datasets: [{ label: 'Hours Worked', data: empKeys.length ? Object.values(empMap) : [0], backgroundColor: '#F59E0B', borderRadius: 6 }]
         },
         options: { responsive: true, plugins: { legend: { labels: { color: textColor } } }, scales: { x: { ticks: { color: textColor } }, y: { beginAtZero: true, grid: { color: gridColor }, ticks: { color: textColor } } } }
       });
@@ -710,12 +844,12 @@
       return (document.getElementById('globalSearch')?.value || '').trim().toLowerCase();
     }
 
-    function addCampaign(e) {
+    function saveCampaign(e) {
       e.preventDefault();
       if (!ROLE_PERMISSIONS[state.role].canEdit) return;
       const fd = new FormData(e.target);
-      state.campaigns.push({
-        id: Date.now(),
+      const payload = {
+        id: editingId.campaigns || Date.now(),
         name: fd.get('name'),
         code: fd.get('code') || `CMP-${state.campaigns.length + 1}`,
         category: fd.get('category'),
@@ -731,15 +865,20 @@
         registrations: Number(fd.get('registrations') || 0),
         status: fd.get('status'),
         progress: Number(fd.get('progress') || 0)
-      });
+      };
+      if (editingId.campaigns) {
+        state.campaigns = state.campaigns.map(c => c.id === editingId.campaigns ? payload : c);
+        cancelEdit('campaigns');
+      } else {
+        state.campaigns.push(payload);
+        e.target.reset();
+      }
       saveState();
-      e.target.reset();
       renderCampaigns();
     }
 
     function renderCampaigns() {
       const q = getQuery();
-      const canDel = ROLE_PERMISSIONS[state.role].canDelete;
       const rows = state.campaigns.filter(c => !q || JSON.stringify(c).toLowerCase().includes(q));
       document.getElementById('campaignTableBody').innerHTML = rows.length ? rows.map(c => {
         const roi = c.budget > 0 ? (((c.revenue - c.budget) / c.budget) * 100).toFixed(1) + '%' : '—';
@@ -754,7 +893,7 @@
             <span class="text-[11px] text-slate-500">${c.progress}%</span>
           </td>
           <td class="py-2.5 px-2"><span class="px-2 py-0.5 rounded-full text-xs bg-primary/10 text-primary">${c.status}</span></td>
-          <td class="py-2.5 px-2">${canDel ? `<button onclick="deleteItem('campaigns', ${c.id})" class="text-danger text-xs hover:underline">Delete</button>` : '—'}</td>
+          <td class="py-2.5 px-2 whitespace-nowrap">${actionButtons('campaigns', c.id)}</td>
         </tr>`;
       }).join('') : `<tr><td colspan="8" class="py-6 text-center text-slate-400">No campaigns added yet. Use the form above to create your first campaign.</td></tr>`;
     }
@@ -769,14 +908,14 @@
       alert('Supplier saved.');
     }
 
-    function addQuotation(e) {
+    function saveQuotation(e) {
       e.preventDefault();
       if (!ROLE_PERMISSIONS[state.role].canEdit) return;
       const fd = new FormData(e.target);
       const qty = Number(fd.get('qty') || 1);
       const unit = Number(fd.get('unitCost') || 0);
-      state.quotations.push({
-        id: Date.now(),
+      const payload = {
+        id: editingId.quotations || Date.now(),
         qid: fd.get('qid') || `QT-${state.quotations.length + 1}`,
         vendor: fd.get('vendor'),
         item: fd.get('item'),
@@ -784,14 +923,19 @@
         unit,
         total: qty * unit,
         approval: fd.get('approval')
-      });
+      };
+      if (editingId.quotations) {
+        state.quotations = state.quotations.map(q => q.id === editingId.quotations ? payload : q);
+        cancelEdit('quotations');
+      } else {
+        state.quotations.push(payload);
+        e.target.reset();
+      }
       saveState();
-      e.target.reset();
       renderQuotations();
     }
 
     function renderQuotations() {
-      const canDel = ROLE_PERMISSIONS[state.role].canDelete;
       const minTotal = state.quotations.length ? Math.min(...state.quotations.map(q => q.total)) : null;
       const lowest = state.quotations.find(q => q.total === minTotal);
       document.getElementById('lowestBidBadge').textContent = lowest
@@ -806,26 +950,32 @@
           <td class="py-2 px-2">${q.qty} × ৳${q.unit.toLocaleString()}</td>
           <td class="py-2 px-2 font-bold">৳${q.total.toLocaleString()}</td>
           <td class="py-2 px-2">${q.approval}</td>
-          <td class="py-2 px-2">${canDel ? `<button onclick="deleteItem('quotations', ${q.id})" class="text-danger text-xs hover:underline">Delete</button>` : '—'}</td>
+          <td class="py-2 px-2 whitespace-nowrap">${actionButtons('quotations', q.id)}</td>
         </tr>
       `).join('') : `<tr><td colspan="7" class="py-6 text-center text-slate-400">No quotations logged yet.</td></tr>`;
     }
 
-    function addExpense(e) {
+    function saveExpense(e) {
       e.preventDefault();
       if (!ROLE_PERMISSIONS[state.role].canEdit) return;
       const fd = new FormData(e.target);
-      state.expenses.push({
-        id: Date.now(),
+      const payload = {
+        id: editingId.expenses || Date.now(),
         date: fd.get('date'),
         campaign: fd.get('campaign'),
         category: fd.get('category'),
         amount: Number(fd.get('amount') || 0),
         approvedBy: fd.get('approvedBy'),
         remarks: fd.get('remarks')
-      });
+      };
+      if (editingId.expenses) {
+        state.expenses = state.expenses.map(ex => ex.id === editingId.expenses ? payload : ex);
+        cancelEdit('expenses');
+      } else {
+        state.expenses.push(payload);
+        e.target.reset();
+      }
       saveState();
-      e.target.reset();
       renderExpenses();
     }
 
@@ -852,7 +1002,6 @@
       `).join('');
 
       const q = getQuery();
-      const canDel = ROLE_PERMISSIONS[state.role].canDelete;
       const rows = state.expenses.filter(e => !q || JSON.stringify(e).toLowerCase().includes(q));
       document.getElementById('expenseTableBody').innerHTML = rows.length ? rows.map(e => `
         <tr>
@@ -862,17 +1011,17 @@
           <td class="py-2 px-2 font-bold text-danger">৳${e.amount.toLocaleString()}</td>
           <td class="py-2 px-2">${e.approvedBy || '—'}</td>
           <td class="py-2 px-2 text-xs text-slate-500">${e.remarks || ''}</td>
-          <td class="py-2 px-2">${canDel ? `<button onclick="deleteItem('expenses', ${e.id})" class="text-danger text-xs hover:underline">Delete</button>` : '—'}</td>
+          <td class="py-2 px-2 whitespace-nowrap">${actionButtons('expenses', e.id)}</td>
         </tr>
       `).join('') : `<tr><td colspan="7" class="py-6 text-center text-slate-400">No expenses logged yet.</td></tr>`;
     }
 
-    function addSchoolVisit(e) {
+    function saveSchoolVisit(e) {
       e.preventDefault();
       if (!ROLE_PERMISSIONS[state.role].canEdit) return;
       const fd = new FormData(e.target);
-      state.schools.push({
-        id: Date.now(),
+      const payload = {
+        id: editingId.schools || Date.now(),
         schoolName: fd.get('schoolName'),
         eiin: fd.get('eiin'),
         district: fd.get('district'),
@@ -887,9 +1036,15 @@
         registrations: Number(fd.get('registrations') || 0),
         followUp: fd.get('followUp'),
         result: fd.get('result')
-      });
+      };
+      if (editingId.schools) {
+        state.schools = state.schools.map(s => s.id === editingId.schools ? payload : s);
+        cancelEdit('schools');
+      } else {
+        state.schools.push(payload);
+        e.target.reset();
+      }
       saveState();
-      e.target.reset();
       renderSchools();
     }
 
@@ -904,7 +1059,6 @@
         : '<span class="text-slate-400">No district visit data yet.</span>';
 
       const q = getQuery();
-      const canDel = ROLE_PERMISSIONS[state.role].canDelete;
       const rows = state.schools.filter(s => !q || JSON.stringify(s).toLowerCase().includes(q));
       document.getElementById('schoolTableBody').innerHTML = rows.length ? rows.map(s => `
         <tr>
@@ -914,17 +1068,17 @@
           <td class="py-2 px-2 text-xs"><span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800">${s.funnelStage}</span> • <b>${s.leadStatus}</b></td>
           <td class="py-2 px-2 font-bold text-secondary">${s.registrations}</td>
           <td class="py-2 px-2 text-xs">${s.followUp || '—'}</td>
-          <td class="py-2 px-2">${canDel ? `<button onclick="deleteItem('schools', ${s.id})" class="text-danger text-xs hover:underline">Delete</button>` : '—'}</td>
+          <td class="py-2 px-2 whitespace-nowrap">${actionButtons('schools', s.id)}</td>
         </tr>
       `).join('') : `<tr><td colspan="7" class="py-6 text-center text-slate-400">No school visits recorded yet.</td></tr>`;
     }
 
-    function addTask(e) {
+    function saveTask(e) {
       e.preventDefault();
       if (!ROLE_PERMISSIONS[state.role].canEdit) return;
       const fd = new FormData(e.target);
-      state.tasks.push({
-        id: Date.now(),
+      const payload = {
+        id: editingId.tasks || Date.now(),
         employee: fd.get('employee'),
         taskName: fd.get('taskName'),
         date: fd.get('date'),
@@ -932,9 +1086,15 @@
         status: fd.get('status'),
         priority: fd.get('priority'),
         deliverable: fd.get('deliverable')
-      });
+      };
+      if (editingId.tasks) {
+        state.tasks = state.tasks.map(t => t.id === editingId.tasks ? payload : t);
+        cancelEdit('tasks');
+      } else {
+        state.tasks.push(payload);
+        e.target.reset();
+      }
       saveState();
-      e.target.reset();
       renderWorkflow();
     }
 
@@ -959,7 +1119,6 @@
         : '<div class="col-span-3 text-xs text-slate-400">Add workflow cards to calculate employee productivity scores.</div>';
 
       const q = getQuery();
-      const canDel = ROLE_PERMISSIONS[state.role].canDelete;
       const rows = state.tasks.filter(t => !q || JSON.stringify(t).toLowerCase().includes(q));
       document.getElementById('taskTableBody').innerHTML = rows.length ? rows.map(t => `
         <tr>
@@ -969,43 +1128,56 @@
           <td class="py-2 px-2 font-bold">${t.hours}h</td>
           <td class="py-2 px-2 text-xs">${t.priority}</td>
           <td class="py-2 px-2 text-xs">${t.status}</td>
-          <td class="py-2 px-2">${canDel ? `<button onclick="deleteItem('tasks', ${t.id})" class="text-danger text-xs hover:underline">Delete</button>` : '—'}</td>
+          <td class="py-2 px-2 whitespace-nowrap">${actionButtons('tasks', t.id)}</td>
         </tr>
       `).join('') : `<tr><td colspan="7" class="py-6 text-center text-slate-400">No 7-day workflow cards added yet.</td></tr>`;
     }
 
-    function addAITool(e) {
+    function saveAITool(e) {
       e.preventDefault();
       if (!ROLE_PERMISSIONS[state.role].canEdit) return;
       const fd = new FormData(e.target);
-      state.aiTools.push({ id: Date.now(), date: fd.get('date'), tool: fd.get('tool'), cost: Number(fd.get('cost') || 0), hours: Number(fd.get('hours') || 0), output: fd.get('output') });
+      const payload = { id: editingId.aiTools || Date.now(), date: fd.get('date'), tool: fd.get('tool'), cost: Number(fd.get('cost') || 0), hours: Number(fd.get('hours') || 0), output: fd.get('output') };
+      if (editingId.aiTools) {
+        state.aiTools = state.aiTools.map(a => a.id === editingId.aiTools ? payload : a);
+        cancelEdit('aiTools');
+      } else {
+        state.aiTools.push(payload);
+        e.target.reset();
+      }
       saveState();
-      e.target.reset();
       renderAIAssets();
     }
 
-    function addAsset(e) {
+    function saveAsset(e) {
       e.preventDefault();
       if (!ROLE_PERMISSIONS[state.role].canEdit) return;
       const fd = new FormData(e.target);
-      state.assets.push({ id: Date.now(), title: fd.get('title'), type: fd.get('type'), url: fd.get('url') });
+      const payload = { id: editingId.assets || Date.now(), title: fd.get('title'), type: fd.get('type'), url: fd.get('url') };
+      if (editingId.assets) {
+        state.assets = state.assets.map(as => as.id === editingId.assets ? payload : as);
+        cancelEdit('assets');
+      } else {
+        state.assets.push(payload);
+        e.target.reset();
+      }
       saveState();
-      e.target.reset();
       renderAIAssets();
     }
 
     function renderAIAssets() {
       document.getElementById('aiTableBody').innerHTML = state.aiTools.length ? state.aiTools.map(a => `
-        <tr><td class="py-2 px-2">${a.date}</td><td class="py-2 px-2 font-semibold">${a.tool}</td><td class="py-2 px-2">৳${a.cost.toLocaleString()}</td><td class="py-2 px-2">${a.hours}h</td><td class="py-2 px-2 text-xs">${a.output || '—'}</td></tr>
-      `).join('') : `<tr><td colspan="5" class="py-4 text-center text-slate-400">No AI tool costs logged.</td></tr>`;
+        <tr><td class="py-2 px-2">${a.date}</td><td class="py-2 px-2 font-semibold">${a.tool}</td><td class="py-2 px-2">৳${a.cost.toLocaleString()}</td><td class="py-2 px-2">${a.hours}h</td><td class="py-2 px-2 text-xs">${a.output || '—'}</td><td class="py-2 px-2 whitespace-nowrap">${actionButtons('aiTools', a.id)}</td></tr>
+      `).join('') : `<tr><td colspan="6" class="py-4 text-center text-slate-400">No AI tool costs logged.</td></tr>`;
 
       document.getElementById('assetTableBody').innerHTML = state.assets.length ? state.assets.map(as => `
-        <tr><td class="py-2 px-2 font-semibold">${as.title}</td><td class="py-2 px-2 text-xs">${as.type}</td><td class="py-2 px-2 text-xs">${as.url ? `<a href="${as.url}" target="_blank" class="text-primary underline">Open Link</a>` : '—'}</td></tr>
-      `).join('') : `<tr><td colspan="3" class="py-4 text-center text-slate-400">No marketing assets added.</td></tr>`;
+        <tr><td class="py-2 px-2 font-semibold">${as.title}</td><td class="py-2 px-2 text-xs">${as.type}</td><td class="py-2 px-2 text-xs">${as.url ? `<a href="${as.url}" target="_blank" class="text-primary underline">Open Link</a>` : '—'}</td><td class="py-2 px-2 whitespace-nowrap">${actionButtons('assets', as.id)}</td></tr>
+      `).join('') : `<tr><td colspan="4" class="py-4 text-center text-slate-400">No marketing assets added.</td></tr>`;
     }
 
     function deleteItem(key, id) {
       if (!ROLE_PERMISSIONS[state.role].canDelete) return;
+      if (!confirm('Delete this record?')) return;
       state[key] = state[key].filter(x => x.id !== id);
       saveState();
       renderCurrentTab();
